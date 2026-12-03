@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Party Lights</title>
+<style>body{margin:0;background:#0a0a0f;color:#fff;font-family:Arial}main{max-width:430px;margin:auto;padding:12px}.card{background:#14141d;border:1px solid #2a2a3a;border-radius:16px;padding:14px;margin-top:12px;text-align:center}button{width:100%;padding:12px;border-radius:12px;border:none;font-weight:900;margin-top:8px}input{width:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ld{background:#0a0a0f;border:2px solid #2a2a3a;border-radius:16px;padding:12px;height:210px;box-sizing:border-box}</style></head>
+<body><main>
+<div class="card"><h1 style="margin:0;letter-spacing:4px">PARTY LIGHTS</h1><div>DJ LIGHT SHOW</div></div>
+<div class="card" id="warn"><b>⚠ LIGHTS WARNING</b><p>Flashing lights can affect some people.</p><button style="background:#ffd60a" onclick="document.getElementById('warn').style.display='none'">I Understand — Continue</button></div>
+<div class="card"><b>MODE: <span id="mode">AUTO</span></b><br><button onclick="setMode('AUTO')">AUTO</button><button onclick="setMode('SPECTRUM')">SPECTRUM</button><button onclick="setMode('STROBE')">STROBE</button><button onclick="setMode('BASS PULSE')">BASS PULSE</button></div>
+<div class="card"><b>COLOR: <span id="sel">WHITE</span></b><br><button onclick="setColor('WHITE','#fff')">WHITE</button><button onclick="setColor('PINK','#ff2e88')">PINK</button><button onclick="setColor('PURPLE','#8b5cf6')">PURPLE</button><button onclick="setColor('TEAL','#22d3ee')">TEAL</button></div>
+<div class="card"><b>LD DECK — Tap to fire</b><div class="grid"><div class="ld" onclick="fire('STROBE',this)"><b>STROBE</b><p>Time <span>2.0S</span></p><input type="range" min="0.5" max="5" step="0.1" value="2" onclick="event.stopPropagation()"><p>TAP TO FIRE</p></div><div class="ld" onclick="fire('BLINDER',this)"><b>BLINDER</b><p>Time 1.5S</p><input type="range" min="0.5" max="5" step="0.1" value="1.5" onclick="event.stopPropagation()"><p>TAP TO FIRE</p></div><div class="ld" onclick="fire('DROP',this)"><b>DROP</b><p>Time 3.0S</p><input type="range" min="0.5" max="5" step="0.1" value="3" onclick="event.stopPropagation()"><p>TAP TO FIRE</p></div><div class="ld" onclick="fire('BLACKOUT',this)"><b>BLACKOUT</b><p>Time 1.0S</p><input type="range" min="0.5" max="5" step="0.1" value="1" onclick="event.stopPropagation()"><p>TAP TO FIRE</p></div></div><div id="last">No effect yet</div></div>
+<div class="card"><b>SPEED</b><input type="range" min="60" max="180" value="120"></div>
+<div class="card"><b>MIC</b><div id="mic">Mic is off</div><button id="micBtn" onclick="mic()">MIC OFF</button></div>
+<div class="card"><b>MUSIC PLAYER</b><div id="song">No song picked</div><input type="file" id="f" accept="audio/*"><audio id="p" controls style="width:100%"></audio></div>
+<button style="background:#22c55e" onclick="start(this)">TAP TO START LIGHTS</button>
+<div id="prev" style="height:200px;border-radius:16px;background:#15151f;display:flex;align-items:center;justify-content:center;font-weight:900;margin-top:12px">LIGHTS OFF</div>
+</main>
+<script>
+let col='#fff',colName='WHITE',mode='AUTO',on=false,micOn=false;
+function setMode(m){mode=m;document.getElementById('mode').textContent=m;upd()}
+function setColor(n,c){col=c;colName=n;document.getElementById('sel').textContent=n;upd()}
+function fire(n,el){el.style.borderColor='#fff';document.getElementById('last').textContent=n+' • '+colName;upd(n);setTimeout(()=>{el.style.borderColor='#2a2a3a';upd()},1500)}
+function upd(f){let p=document.getElementById('prev');if(!on){p.textContent='LIGHTS OFF';p.style.background='#15151f';return}if(f=='BLACKOUT'){p.textContent='BLACKOUT';p.style.background='#000';return}p.textContent=mode+' • '+colName;p.style.background=col;p.style.color=colName=='WHITE'?'#000':'#fff'}
+function start(b){on=!on;b.textContent=on?'● LIGHTS ON — TAP TO STOP':'TAP TO START LIGHTS';upd()}
+async function mic(){try{if(micOn){micOn=false;document.getElementById('micBtn').textContent='MIC OFF';document.getElementById('mic').textContent='Mic is off';return}await navigator.mediaDevices.getUserMedia({audio:true});micOn=true;document.getElementById('micBtn').textContent='● MIC ON';document.getElementById('mic').textContent='MIC LIVE'}catch(e){document.getElementById('mic').textContent='MIC BLOCKED — allow mic in settings'}}
+document.getElementById('f').onchange=e=>{let f=e.target.files[0];if(!f)return;document.getElementById('song').textContent=f.name;let p=document.getElementById('p');p.src=URL.createObjectURL(f);p.play()}
+</script></body></html>
